@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora ROI — Qloud · skAI tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --t:#2DBECC;--td:#1A9BAA;--tp:rgba(45,190,204,.08);--tm:rgba(45,190,204,.20);
+  --g:#8A8A8A;--gd:#3A3A3A;--gm:#AAAAAA;--gl:#E2E2E0;--gbg:#F6F6F4;--gfog:#EEEEED;
+  --white:#fff;--tx:#2E2E2E;--txm:#6A6A6A;--txl:#9A9A9A;
+  --warn-bg:rgba(204,138,45,.09);--warn-bd:rgba(204,138,45,.35);--warn-tx:#7A4E0A;
+  --font:'Comfortaa',sans-serif;--mono:'DM Mono',monospace;--r:12px;--rsm:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.04),0 6px 28px rgba(0,0,0,.07);
+}
+body{font-family:var(--font);background:var(--white);color:var(--tx);min-height:100vh;
+  background-image:radial-gradient(ellipse 700px 320px at 92% 90%,rgba(195,205,210,.28) 0%,transparent 68%),
+    radial-gradient(ellipse 500px 260px at 6% 78%,rgba(205,210,214,.22) 0%,transparent 62%);
+  background-attachment:fixed;}
+
+.hdr{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--tm);position:sticky;top:0;z-index:100;padding:0 28px;}
+.hdr-in{max-width:1100px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.hdr-right{display:flex;align-items:center;gap:18px}
+.hdr-tag{font-size:9.5px;font-weight:400;color:var(--gm);letter-spacing:.1em;text-transform:uppercase}
+.hdr-link{font-size:11px;color:var(--t);text-decoration:none;font-weight:600}.hdr-link:hover{text-decoration:underline}
+
+.cbar{background:var(--tp);border-bottom:1px solid var(--tm);padding:9px 28px;}
+.cbar-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cbar-lbl{font-size:10.5px;font-weight:600;color:var(--td);white-space:nowrap}
+.cbar-input{font-family:var(--font);font-size:12px;font-weight:500;color:var(--tx);border:1.5px solid var(--tm);border-radius:7px;background:var(--white);padding:5px 12px;outline:none;transition:border-color .14s;flex:1;min-width:180px;max-width:360px;}
+.cbar-input:focus{border-color:var(--t)}.cbar-input::placeholder{color:var(--txl);font-weight:300}
+.cbar-actions{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap}
+.abtn{font-family:var(--font);font-size:10.5px;font-weight:700;padding:6px 14px;border-radius:7px;cursor:pointer;border:none;transition:all .14s;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.abtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn-share{background:var(--t);color:var(--white)}.btn-share:hover{background:var(--td)}
+.btn-pdf{background:var(--white);color:var(--td);border:1.5px solid var(--tm)}.btn-pdf:hover{background:var(--tp)}
+.btn-dl{background:var(--white);color:var(--gd);border:1.5px solid var(--gl)}.btn-dl:hover{background:var(--gbg)}
+
+.shared-banner{background:var(--tp);border:1px solid var(--tm);border-radius:var(--rsm);padding:9px 14px;margin-bottom:14px;font-size:11px;color:var(--td);display:flex;align-items:center;gap:8px;}
+.shared-banner svg{width:14px;height:14px;stroke:var(--t);fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.hero{padding:48px 28px 40px;text-align:center}
+.hero-eye{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--t);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.hero-eye::before,.hero-eye::after{content:'';display:inline-block;width:28px;height:1px;background:var(--tm);}
+.hero-h1{font-size:clamp(24px,4vw,38px);font-weight:300;color:var(--gd);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px;}
+.hero-h1 strong{font-weight:700;color:var(--t)}
+.hero-desc{font-size:13px;font-weight:300;color:var(--txm);max-width:500px;margin:0 auto 20px;line-height:1.75;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chip{font-size:10px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid var(--tm);color:var(--td);background:var(--tp);letter-spacing:.03em;}
+
+.page{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding:36px 16px 30px}.page{padding:0 14px 60px}.hdr,.cbar{padding-left:14px;padding-right:14px}}
+
+.card{background:rgba(255,255,255,.97);border-radius:var(--r);border:1px solid var(--tm);box-shadow:var(--shadow);overflow:hidden;}
+.card-hdr{padding:14px 20px 11px;border-bottom:1px solid var(--gfog);display:flex;align-items:center;gap:9px;}
+.card-ico{width:26px;height:26px;border-radius:7px;background:var(--tp);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.card-ico svg{width:13px;height:13px;stroke:var(--t);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card-ttl{font-size:12.5px;font-weight:700;color:var(--tx)}.card-bod{padding:18px}
+.cg{margin-bottom:18px}.cg:last-child{margin-bottom:0}
+.cl{font-size:11px;font-weight:600;color:var(--txm);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.cv{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--td);background:var(--tp);padding:2px 8px;border-radius:5px;}
+
+/* MODULE CARDS */
+.mod-section-lbl{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--txl);margin-bottom:8px}
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:6px}
+.mod-card{border:1.5px solid var(--gl);border-radius:var(--rsm);padding:9px 11px 9px 9px;cursor:pointer;transition:all .15s;user-select:none;position:relative;display:flex;align-items:flex-start;gap:7px;}
+.mod-card:hover{border-color:var(--tm)}
+.mod-card.on{border-color:var(--t);background:var(--tp)}
+.mod-card.locked{border-color:var(--tm);background:var(--tp);cursor:default}
+.mod-check{width:16px;height:16px;border-radius:4px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background .13s}
+.mod-card.on .mod-check,.mod-card.locked .mod-check{background:var(--t)}
+.mod-check svg{width:9px;height:9px;stroke:var(--white);fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .12s}
+.mod-card.on .mod-check svg,.mod-card.locked .mod-check svg{opacity:1}
+.mod-info .mod-name{font-size:11.5px;font-weight:700;color:var(--tx);line-height:1.2}
+.mod-card.on .mod-info .mod-name{color:var(--td)}
+.mod-card.locked .mod-info .mod-name{color:var(--td)}
+.mod-info .mod-sub{font-size:9.5px;color:var(--txl);font-weight:300;margin-top:1px}
+.mod-full{grid-column:1/-1}
+.mod-hint{font-size:10px;color:var(--txl);font-weight:300;font-style:italic;margin-top:3px}
+
+/* SALARY */
+.sal-wrap{position:relative}
+.sal-sym{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--g);font-family:var(--mono);pointer-events:none}
+.sal-input{width:100%;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--tx);border:1.5px solid var(--tm);border-radius:8px;background:var(--white);padding:8px 12px 8px 26px;outline:none;transition:border-color .14s;}
+.sal-input:focus{border-color:var(--t)}
+.sal-derived{font-size:10.5px;color:var(--txl);font-weight:300;margin-top:4px}
+.sal-derived b{color:var(--td);font-weight:600}
+
+/* PILLS & RANGE */
+.pills{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;border:1.5px solid var(--gl);color:var(--g);cursor:pointer;background:none;font-family:var(--font);transition:all .12s;}
+.pill:hover{border-color:var(--tm);color:var(--td)}.pill.on{border-color:var(--t);color:var(--td);background:var(--tp)}
+.tr2{display:flex;align-items:center;gap:9px}
+.tnum{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--t);min-width:34px;text-align:center;flex-shrink:0;}
+.sbtn{width:27px;height:27px;border:1.5px solid var(--gl);border-radius:7px;background:var(--white);color:var(--gd);font-size:17px;font-family:var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;flex-shrink:0;}
+.sbtn:hover{border-color:var(--t);color:var(--t);background:var(--tp)}
+input[type=range]{-webkit-appearance:none;width:100%;height:3px;background:var(--gl);border-radius:2px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--t);border:2.5px solid var(--white);box-shadow:0 0 0 2px var(--tm);cursor:pointer;}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(45,190,204,.18)}
+input[type=range].warn-r::-webkit-slider-thumb{background:#CC8A2D;box-shadow:0 0 0 2px rgba(204,138,45,.3);}
+
+/* PAGO MODE */
+.pago-row{display:flex;gap:6px;margin-top:6px}
+.pago-btn{font-family:var(--font);font-size:10.5px;font-weight:600;padding:5px 12px;border-radius:7px;border:1.5px solid var(--gl);color:var(--g);cursor:pointer;background:var(--white);transition:all .12s;flex:1;text-align:center;}
+.pago-btn:hover{border-color:var(--tm);color:var(--td)}
+.pago-btn.on{border-color:var(--t);color:var(--td);background:var(--tp)}
+
+/* WARN BOX */
+.warn-box{display:none;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--rsm);padding:9px 12px;margin-top:7px;font-size:11px;color:var(--warn-tx);line-height:1.6;font-weight:300;}
+.warn-box.show{display:block}.warn-box strong{font-weight:700}
+
+/* PRICE SUMMARY */
+.price-box{background:var(--gbg);border-radius:var(--rsm);padding:12px 14px;margin-top:4px}
+.price-box-ttl{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--txl);margin-bottom:10px}
+.price-row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;padding:4px 0;border-bottom:1px solid var(--gfog);}
+.price-row:last-child{border-bottom:none;padding-top:6px;margin-top:2px}
+.price-row.total{font-weight:700;color:var(--tx);font-size:12.5px}
+.price-row.total .price-val{color:var(--t);font-family:var(--mono);font-size:14px}
+.price-lbl{color:var(--txm);font-weight:300}
+.price-val{font-family:var(--mono);font-weight:500;color:var(--gd)}
+.price-badge{font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--t);color:var(--white);margin-left:5px;vertical-align:middle}
+.price-setup{font-size:10px;color:var(--txl);font-weight:300;margin-top:6px;font-style:italic}
+
+/* KPI */
+.kband{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:820px){.kband{grid-template-columns:repeat(2,1fr)}}
+.kcard{background:var(--gbg);border-radius:var(--rsm);border:1px solid transparent;padding:12px 9px 10px;text-align:center;transition:transform .18s,border-color .18s;}
+.kcard:hover{transform:translateY(-2px);border-color:var(--tm)}
+.kv{font-family:var(--mono);font-size:17px;font-weight:500;line-height:1.1;margin-bottom:4px;color:var(--t)}
+.kv.dim{color:var(--gd)}.kl{font-size:9px;color:var(--txl);line-height:1.3;font-weight:300}
+.summ{border-radius:var(--rsm);padding:12px 14px;font-size:11.5px;font-weight:300;line-height:1.7;margin-bottom:16px;border-left:3px solid var(--t);background:var(--tp);}
+.summ.wa{border-color:var(--gm);background:var(--gbg);color:var(--txm)}.summ strong{font-weight:700}
+
+/* TABLE */
+.slbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txl);margin-bottom:8px}
+.tscroll{overflow-x:auto}
+.ctbl{width:100%;border-collapse:collapse;font-size:11px;font-weight:300}
+.ctbl thead th{font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--txl);padding:5px 8px;text-align:right;border-bottom:1px solid var(--gfog);white-space:nowrap;}
+.ctbl thead th:first-child{text-align:left}
+.ctbl tbody td{padding:8px;border-bottom:1px solid var(--gfog);color:var(--txm);text-align:right;white-space:nowrap;}
+.ctbl tbody td:first-child{text-align:left;font-weight:700;color:var(--tx)}
+.ctbl tbody tr:last-child td{border-bottom:none}
+.ctbl tbody tr.arow{background:var(--tp)}.ctbl tbody tr.arow td{color:var(--td)}.ctbl tbody tr.arow td:first-child{color:var(--t)}
+.pos{color:var(--t)!important;font-weight:700!important}.neg{color:var(--g)!important;font-weight:700!important}
+.dtag{font-size:7.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:var(--tp);color:var(--td);margin-left:3px;vertical-align:middle}
+.atag{font-size:7.5px;font-weight:700;padding:1px 5px;border-radius:3px;background:var(--t);color:var(--white);margin-left:4px;vertical-align:middle}
+
+/* ACCORDION */
+.mwrap{margin-top:22px}
+.mhd{font-size:11px;font-weight:700;color:var(--tx);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.mhd::before{content:'';display:inline-block;width:3px;height:13px;background:var(--t);border-radius:2px;flex-shrink:0}
+.acc{border:1px solid var(--gfog);border-radius:var(--rsm);margin-bottom:4px;overflow:hidden}
+.abtn2{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--white);border:none;cursor:pointer;font-family:var(--font);font-size:11px;font-weight:600;color:var(--tx);text-align:left;transition:background .12s;gap:7px;}
+.abtn2:hover{background:var(--gbg)}.abtn2.op{background:var(--tp);color:var(--td)}
+.anum{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:4px;background:var(--tp);color:var(--t);font-size:9px;font-weight:700;flex-shrink:0;}
+.abtn2.op .anum{background:var(--t);color:var(--white)}
+.aarr{font-size:9px;color:var(--gm);transition:transform .17s;flex-shrink:0}.abtn2.op .aarr{transform:rotate(180deg)}
+.abod{display:none;padding:12px 14px 14px;background:var(--white);border-top:1px solid var(--gfog);font-size:11px;font-weight:300;color:var(--txm);line-height:1.65;}
+.abod.op{display:block}.abod p{margin-bottom:6px}.abod p:last-child{margin-bottom:0}.abod strong{font-weight:700;color:var(--tx)}
+.src{margin-top:8px;font-size:10px;font-style:italic;color:var(--txl);border-top:1px solid var(--gfog);padding-top:7px}
+.blist{list-style:none;margin-top:5px}
+.blist li{padding:5px 0;border-bottom:1px solid var(--gfog);display:flex;gap:7px;align-items:flex-start;font-size:11px;font-weight:300}
+.blist li:last-child{border-bottom:none}
+.bd{width:4px;height:4px;border-radius:50%;background:var(--tm);margin-top:7px;flex-shrink:0}
+.ptable{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:8px}
+.ptable th{text-align:left;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--txl);padding:4px 6px;border-bottom:1px solid var(--gfog)}
+.ptable th:not(:first-child){text-align:right}
+.ptable td{padding:5px 6px;border-bottom:1px solid var(--gfog);color:var(--txm);font-weight:300}
+.ptable td:not(:first-child){text-align:right;font-family:var(--mono);font-size:10px}
+.ptable td strong{color:var(--tx);font-weight:600}
+.ptable td.hi{color:var(--td);font-weight:600}
+
+/* SAVE */
+.save-card{background:rgba(255,255,255,.97);border-radius:var(--r);border:1px solid var(--tm);box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.sp{background:var(--tp);border-bottom:1px solid var(--tm);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;}
+.sp-txt{font-size:11px;font-weight:300;color:var(--td);flex:1}
+.sp-btns{display:flex;gap:6px}
+.bsm{font-family:var(--font);font-size:10px;font-weight:700;padding:5px 11px;border-radius:7px;cursor:pointer;border:none;transition:all .11s;}
+.bsm.pri{background:var(--t);color:var(--white)}.bsm.pri:hover{background:var(--td)}
+.bsm.ghost{background:none;color:var(--txl);border:1.5px solid var(--gl)}.bsm.ghost:hover{background:var(--gbg)}
+.sw{padding:11px 14px}
+.sttl{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--txl);margin-bottom:7px}
+.srow{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--white);border:1px solid var(--gfog);border-radius:var(--rsm);margin-bottom:4px;cursor:pointer;transition:border-color .11s;}
+.srow:hover{border-color:var(--tm)}
+.sname{font-size:11px;font-weight:600;color:var(--tx);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smeta{font-size:9.5px;color:var(--t);font-family:var(--mono);white-space:nowrap}.smeta.dim{color:var(--g)}
+.sdel{font-size:14px;color:var(--gm);background:none;border:none;cursor:pointer;padding:0 3px;flex-shrink:0;transition:color .11s;}.sdel:hover{color:var(--gd)}
+.sempty{font-size:11px;color:var(--txl);font-weight:300;font-style:italic;padding:4px 0}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--gd);color:var(--white);padding:10px 20px;border-radius:10px;font-size:12px;font-weight:500;opacity:0;transition:all .28s;pointer-events:none;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.foot{margin-top:48px;padding:18px 28px;border-top:1px solid var(--gfog);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin-left:auto;margin-right:auto;}
+.ftxt{font-size:10px;font-weight:300;color:var(--txl)}.ftxt a{color:var(--t);text-decoration:none}
+.ftag{font-size:9.5px;color:var(--gm);letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.kcard{animation:fadeUp .28s ease both}
+.kcard:nth-child(1){animation-delay:.00s}.kcard:nth-child(2){animation-delay:.06s}
+.kcard:nth-child(3){animation-delay:.12s}.kcard:nth-child(4){animation-delay:.18s}
+
+/* PROPOSAL PANEL */
+.prop-card{background:rgba(255,255,255,.97);border-radius:var(--r);border:2px solid var(--t);box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.prop-card .card-hdr{background:var(--tp)}
+.prop-section{margin-bottom:20px}.prop-section:last-child{margin-bottom:0}
+.prop-section-ttl{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--txl);margin-bottom:10px}
+.prop-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.prop-row.single{grid-template-columns:1fr}
+.prop-field{display:flex;flex-direction:column;gap:4px}
+.prop-label{font-size:10px;font-weight:600;color:var(--txm)}
+.prop-input{font-family:var(--font);font-size:12px;color:var(--tx);border:1.5px solid var(--gl);border-radius:7px;padding:6px 10px;outline:none;transition:border-color .13s;background:var(--white);}
+.prop-input:focus{border-color:var(--t)}
+.prop-input::placeholder{color:var(--txl);font-weight:300;font-size:11px}
+.prop-select{font-family:var(--font);font-size:12px;color:var(--tx);border:1.5px solid var(--gl);border-radius:7px;padding:6px 10px;outline:none;background:var(--white);cursor:pointer;transition:border-color .13s;}
+.prop-select:focus{border-color:var(--t)}
+.offer-num-box{background:var(--tp);border:1px solid var(--tm);border-radius:var(--rsm);padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.offer-num-val{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--t)}
+.offer-num-sub{font-size:10px;color:var(--txl);font-weight:300}
+.btn-gen{font-family:var(--font);font-size:12px;font-weight:700;padding:11px 20px;border-radius:var(--rsm);cursor:pointer;border:none;transition:all .14s;background:var(--t);color:var(--white);width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:4px}
+.btn-gen:hover{background:var(--td)}
+.btn-gen svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.btn-gen.loading{opacity:.7;cursor:wait}
+.offer-ver-row{display:flex;align-items:center;gap:8px}
+.offer-ver-lbl{font-size:10px;color:var(--txl);font-weight:300}
+
+/* ─── BENEFITS DASHBOARD (replaces accordions 3, 4, 5 inside right column) */
+.bdash{margin-top:14px;padding:18px 14px 16px;background:linear-gradient(135deg,#fafbfc 0%,#eaf7f9 100%);border:1px solid var(--tm);border-radius:11px;position:relative;overflow:hidden;}
+.bdash::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(45,190,204,.10) 0%,transparent 70%);pointer-events:none;}
+.bdash-hd{text-align:center;margin-bottom:14px;position:relative;}
+.bdash-eye{display:inline-block;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--td);font-weight:700;padding:3px 10px;border-radius:20px;background:var(--white);border:1px solid var(--tm);margin-bottom:7px;}
+.bdash-ttl{font-size:15px;font-weight:600;color:var(--gd);margin-bottom:4px;letter-spacing:-.01em;line-height:1.2;}
+.bdash-ttl strong{color:var(--t);font-weight:700;}
+.bdash-sub{font-size:10px;color:var(--txm);max-width:380px;margin:0 auto;line-height:1.5;font-weight:300;}
+.bdash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;position:relative;}
+.bcard{background:rgba(255,255,255,.96);border:1px solid var(--gfog);border-radius:8px;padding:10px 10px 9px;transition:all .22s ease;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.bcard::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--t);transition:width .25s ease;}
+.bcard:hover{border-color:var(--tm);box-shadow:0 3px 10px rgba(45,190,204,.10);}
+.bcard:hover::before{width:100%;}
+.bcard-top{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.bcard-ico{width:24px;height:24px;border-radius:6px;background:var(--tp);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--tm);}
+.bcard-ico svg{width:12px;height:12px;stroke:var(--t);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.bcard-stat{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--t);letter-spacing:-.01em;line-height:1;}
+.bcard-stat.short{font-size:9px;letter-spacing:.01em;}
+.bcard-ttl{font-size:10px;font-weight:700;color:var(--tx);margin-bottom:3px;line-height:1.3;}
+.bcard-desc{font-size:9.5px;color:var(--txm);line-height:1.5;font-weight:300;flex:1;}
+.bdash-foot{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(45,190,204,.30);font-size:9.5px;color:var(--txl);text-align:center;font-style:italic;font-weight:300;position:relative;}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <svg height="40" viewBox="0 0 140 42" fill="none">
+      <text x="68" y="11" font-family="Comfortaa,sans-serif" font-size="8" fill="#2DBECC" font-weight="500" letter-spacing="0.8">tech</text>
+      <line x1="100" y1="9" x2="116" y2="9" stroke="#2DBECC" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="116" y1="9" x2="126" y2="1.5" stroke="#2DBECC" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="127" cy="1.5" r="2.2" fill="#2DBECC"/>
+      <text x="2" y="38" font-family="Comfortaa,sans-serif" font-size="30" fill="#8A8A8A" font-weight="300">sk</text>
+      <text x="47" y="38" font-family="Comfortaa,sans-serif" font-size="30" fill="#8A8A8A" font-weight="700">AI</text>
+    </svg>
+    <div class="hdr-right">
+      <span class="hdr-tag">Reimagining Life Science</span>
+      <a href="https://www.skaitech.ai" target="_blank" class="hdr-link">skaitech.ai ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="cbar">
+  <div class="cbar-in">
+    <span class="cbar-lbl">Preparado para:</span>
+    <input class="cbar-input" id="client-name" type="text" placeholder="Nombre del cliente o empresa…" oninput="render()"/>
+    <div class="cbar-actions">
+      <button class="abtn btn-share" onclick="shareApp()">
+        <svg viewBox="0 0 14 14"><circle cx="11" cy="3" r="1.5"/><circle cx="3" cy="7" r="1.5"/><circle cx="11" cy="11" r="1.5"/><path d="M4.5 6.2l5-2.4M4.5 7.8l5 2.4"/></svg>
+        Compartir configuración
+      </button>
+      <button class="abtn btn-dl" onclick="downloadHTML()">
+        <svg viewBox="0 0 14 14"><path d="M7 2v7M4 7l3 3 3-3M2 11h10"/></svg>
+        Descargar HTML
+      </button>
+      <button class="abtn btn-pdf" onclick="exportPDF()">
+        <svg viewBox="0 0 14 14"><rect x="2" y="1" width="10" height="12" rx="1.5"/><path d="M4 5h6M4 7.5h6M4 10h4"/></svg>
+        Exportar PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eye">Calculadora de retorno sobre la inversión</div>
+  <h1 class="hero-h1">¿Cuánto ahorra tu equipo<br>con <strong>Qloud</strong>?</h1>
+  <p class="hero-desc">Selecciona los módulos, configura tu equipo y calcula el retorno real de digitalizar la gestión de calibraciones y cualificaciones.</p>
+  <div class="hero-chips">
+    <span class="chip">Thermal · Air · Calibrates</span>
+    <span class="chip">GMP · FDA</span>
+    <span class="chip">Compliance. Intelligence. Swiftness.</span>
+  </div>
+</div>
+
+<div class="page">
+<div class="grid">
+
+  <!-- LEFT -->
+  <div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-ico"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg></div><span class="card-ttl">Configurar escenario</span></div>
+      <div class="card-bod">
+
+        <div class="shared-banner" id="shared-banner" style="display:none">
+          <svg viewBox="0 0 14 14"><circle cx="11" cy="3" r="1.5"/><circle cx="3" cy="7" r="1.5"/><circle cx="11" cy="11" r="1.5"/><path d="M4.5 6.2l5-2.4M4.5 7.8l5 2.4"/></svg>
+          Escenario compartido — puedes ajustar los parámetros libremente.
+        </div>
+
+        <!-- MÓDULOS -->
+        <div class="cg">
+          <div class="mod-section-lbl">Módulos Qloud</div>
+          <div class="mod-grid">
+            <div class="mod-card" id="mod-thermal" onclick="toggleMod('thermal')">
+              <div class="mod-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+              <div class="mod-info"><div class="mod-name">Thermal</div><div class="mod-sub">Gestión de temperaturas</div></div>
+            </div>
+            <div class="mod-card" id="mod-air" onclick="toggleMod('air')">
+              <div class="mod-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+              <div class="mod-info"><div class="mod-name">Air</div><div class="mod-sub">Calidad del aire</div></div>
+            </div>
+            <div class="mod-card" id="mod-calibrates" onclick="toggleMod('calibrates')">
+              <div class="mod-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+              <div class="mod-info"><div class="mod-name">Calibrates</div><div class="mod-sub">Calibraciones y cualificaciones</div></div>
+            </div>
+            <div class="mod-card locked mod-full" id="mod-gestion">
+              <div class="mod-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+              <div class="mod-info"><div class="mod-name">Plan de Gestión</div><div class="mod-sub">Incluido siempre · o contratado de forma independiente</div></div>
+            </div>
+          </div>
+          <div class="mod-hint" id="mod-hint">Selecciona al menos un módulo para ver el precio.</div>
+        </div>
+
+        <!-- MODALIDAD DE PAGO -->
+        <div class="cg">
+          <div class="cl"><span>Modalidad de pago</span><span class="cv" id="v-pago">Anual</span></div>
+          <div class="pago-row">
+            <button class="pago-btn on" id="btn-anual" onclick="setPago(true)">Pago anual anticipado<br><span style="font-size:9px;font-weight:300">10% de descuento incluido</span></button>
+            <button class="pago-btn" id="btn-mensual" onclick="setPago(false)">Pago mensual<br><span style="font-size:9px;font-weight:300">Tarifa estándar</span></button>
+          </div>
+        </div>
+
+        <!-- DESCUENTO ADICIONAL -->
+        <div class="cg">
+          <div class="cl">
+            <span>Descuento adicional acordado</span>
+            <span class="cv" id="v-dto-extra">0%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <input type="range" min="0" max="40" step="1" value="0" id="sl-dto-extra" oninput="render()" style="flex:1">
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+              <button class="sbtn" onclick="stepDto(-1)">−</button>
+              <button class="sbtn" onclick="stepDto(1)">+</button>
+            </div>
+          </div>
+          <div id="dto-extra-note" style="font-size:10px;color:var(--txl);margin-top:4px;font-weight:300">Desliza para añadir un descuento negociado sobre el precio final.</div>
+        </div>
+
+        <!-- TÉCNICOS -->
+        <div class="cg">
+          <div class="cl"><span>Número de técnicos</span><span class="cv" id="v-tecn">3</span></div>
+          <div class="tr2">
+            <button class="sbtn" onclick="stepT(-1)">−</button>
+            <span class="tnum" id="d-tecn">3</span>
+            <button class="sbtn" onclick="stepT(1)">+</button>
+            <input type="range" min="1" max="50" value="3" id="sl-tecn" oninput="syncSlider()" style="flex:1">
+          </div>
+          <div class="pills">
+            <button class="pill" id="p1" onclick="setT(1)">1</button>
+            <button class="pill" id="p2" onclick="setT(2)">2</button>
+            <button class="pill on" id="p3" onclick="setT(3)">3</button>
+            <button class="pill" id="p5" onclick="setT(5)">5</button>
+            <button class="pill" id="p10" onclick="setT(10)">10</button>
+            <button class="pill" id="p15" onclick="setT(15)">15</button>
+            <button class="pill" id="p20" onclick="setT(20)">20</button>
+            <button class="pill" id="p25" onclick="setT(25)">25</button>
+            <button class="pill" id="p30" onclick="setT(30)">30</button>
+            <button class="pill" id="p50" onclick="setT(50)">50</button>
+          </div>
+          <div id="dto-info" style="margin-top:8px"></div>
+        </div>
+
+        <!-- SALARIO -->
+        <div class="cg">
+          <div class="cl"><span>Salario bruto anual del técnico</span></div>
+          <div class="sal-wrap">
+            <span class="sal-sym">€</span>
+            <input class="sal-input" id="sal-input" type="number" min="10000" max="200000" step="1000" value="35000" oninput="render()">
+          </div>
+          <div class="sal-derived" id="sal-derived">Coste empresa (×1,35): <b>47.250 €/año</b> · <b>27,47 €/h</b></div>
+          <div class="pills" style="margin-top:8px">
+            <button class="pill" id="sp28" onclick="setSal(28000)">28.000 €</button>
+            <button class="pill on" id="sp35" onclick="setSal(35000)">35.000 €</button>
+            <button class="pill" id="sp42" onclick="setSal(42000)">42.000 €</button>
+            <button class="pill" id="sp50" onclick="setSal(50000)">50.000 €</button>
+            <button class="pill" id="sp60" onclick="setSal(60000)">60.000 €</button>
+          </div>
+        </div>
+
+        <!-- % GESTIÓN -->
+        <div class="cg">
+          <div class="cl"><span>% tiempo en gestión documental</span><span class="cv" id="v-gest">35%</span></div>
+          <input type="range" min="10" max="60" step="5" value="35" id="sl-gest" oninput="render()">
+          <div style="font-size:10px;color:var(--txl);margin-top:4px;font-weight:300">Papeleo, coordinación, auditorías. <span style="color:var(--td);font-weight:600">GMP/FDA: habitualmente 40–55%</span></div>
+          <div class="warn-box" id="warn-gest">
+            ⚠ <strong>Por debajo del rango validado.</strong> Nuestros benchmarks sitúan este porcentaje entre el 40% y el 55% en entornos GMP/FDA. Si tu equipo dedica menos del 35%, te recomendamos que hablemos antes de usar este dato.
+          </div>
+        </div>
+
+        <!-- % REDUCCIÓN -->
+        <div class="cg">
+          <div class="cl"><span>Reducción de horas con Qloud</span><span class="cv" id="v-ahorr">40%</span></div>
+          <input type="range" min="20" max="60" step="5" value="40" id="sl-ahorr" oninput="render()">
+          <div style="font-size:10px;color:var(--txl);margin-top:4px;font-weight:300">Aplicado solo sobre las horas de gestión documental.</div>
+          <div class="warn-box" id="warn-ahorr">
+            ⚠ <strong>Por debajo del mínimo observado.</strong> En todas las implantaciones analizadas, la reducción está entre el 40% y el 60%. Si estimas menos, nos gustaría hablarlo — puede que haya aspectos que Qloud cubra mejor de lo previsto.
+          </div>
+        </div>
+
+        <!-- PRECIO QLOUD -->
+        <div class="cg">
+          <div class="price-box" id="price-box">
+            <div class="price-box-ttl">Resumen de inversión Qloud</div>
+            <div id="price-lines">—</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SAVE -->
+    <div class="save-card">
+      <div class="card-hdr"><div class="card-ico"><svg viewBox="0 0 14 14"><path d="M2 2h8l2 2v8H2V2z"/><path d="M4 2v4h6V2M4 8v4"/></svg></div><span class="card-ttl">Escenarios guardados</span></div>
+      <div class="sp">
+        <div class="sp-txt">Guarda configuraciones para comparar.</div>
+        <div class="sp-btns">
+          <button class="bsm pri" onclick="promptSave()">+ Guardar</button>
+          <button class="bsm ghost" onclick="clearAll()" id="btn-clear" style="display:none">Borrar todos</button>
+        </div>
+      </div>
+      <div class="sw" id="states-wrap"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div>
+    <div class="card">
+      <div class="card-hdr"><div class="card-ico"><svg viewBox="0 0 14 14"><path d="M2 10.5l3.5-4.5 3 2.5 4-6"/></svg></div><span class="card-ttl" id="res-title">Resultado para 3 técnicos</span></div>
+      <div class="card-bod">
+        <div class="kband" id="kband"></div>
+        <div class="summ" id="summ"></div>
+        <div class="slbl">Comparativa de escenarios (módulos y pago actuales)</div>
+        <div class="tscroll"><table class="ctbl"><thead><tr>
+          <th>Técnicos</th><th>Coste personal</th><th>H. ahorradas</th><th>Ahorro €</th><th>Qloud/año</th><th>Beneficio neto</th><th>ROI</th><th>Payback</th>
+        </tr></thead><tbody id="cmp-body"></tbody></table></div>
+
+        <div class="mwrap">
+          <div class="mhd">Justificación y metodología</div>
+
+          <div class="acc"><button class="abtn2" onclick="tog(this)"><span><span class="anum">1</span>&nbsp;Estructura de precios Qloud</span><span class="aarr">▼</span></button>
+          <div class="abod">
+            <p>Los precios varían según el número de módulos contratados y la modalidad de pago. El <strong>Plan de Gestión</strong> está siempre incluido, o se puede contratar de forma independiente.</p>
+            <table class="ptable">
+              <thead><tr><th>Módulos</th><th>Mensual</th><th>Anual (–10%)</th><th>Mensual ≥5u (–15%)</th><th>Anual ≥5u (–25%)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Solo Plan Gestión</strong></td><td>290 €</td><td>247 €</td><td class="hi">247 €</td><td class="hi">210 €</td></tr>
+                <tr><td><strong>1 módulo</strong></td><td>490 €</td><td>417 €</td><td class="hi">417 €</td><td class="hi">354 €</td></tr>
+                <tr><td><strong>2 módulos</strong></td><td>735 €</td><td>625 €</td><td class="hi">625 €</td><td class="hi">531 €</td></tr>
+                <tr><td><strong>3 módulos</strong></td><td>980 €</td><td>833 €</td><td class="hi">833 €</td><td class="hi">708 €</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:8px"><strong>Setup inicial:</strong> 5.900 € (hasta 10 usuarios) · 11.800 € (más de 10 usuarios). Pago único.</p>
+            <div class="src">Los precios son por usuario y mes. La tarifa anual anticipa 12 meses. El descuento del 15% se aplica sobre la tarifa anual, no sobre la mensual.</div>
+          </div></div>
+
+          <div class="acc"><button class="abtn2" onclick="tog(this)"><span><span class="anum">2</span>&nbsp;Parámetros de coste laboral</span><span class="aarr">▼</span></button>
+          <div class="abod"><p>Salario bruto configurable. El factor <strong>×1,35</strong> incluye SS (~30%), beneficios sociales y formación. Las <strong>1.720 h productivas</strong> anuales son 8h × 215 días efectivos (descontando vacaciones, festivos y baja media).</p><div class="src">Randstad Salary Survey 2024 · InfoJobs Informe Laboral 2024</div></div></div>
+
+          <!-- BENEFITS DASHBOARD (sustituye los antiguos puntos 3, 4 y 5) -->
+          <div class="bdash">
+            <div class="bdash-hd">
+              <span class="bdash-eye">Más allá del ROI</span>
+              <h2 class="bdash-ttl">Beneficios estratégicos de <strong>Qloud</strong></h2>
+              <p class="bdash-sub">Valor añadido que impacta directamente en la operación, la calidad y el cumplimiento.</p>
+            </div>
+            <div class="bdash-grid">
+              <div class="bcard">
+                <div class="bcard-top">
+                  <div class="bcard-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                  <div class="bcard-stat">40–60%</div>
+                </div>
+                <div class="bcard-ttl">Tiempo recuperado en gestión documental</div>
+                <div class="bcard-desc">El equipo se libera de papeleo y archivo manual; vuelve al trabajo técnico de campo.</div>
+              </div>
+              <div class="bcard">
+                <div class="bcard-top">
+                  <div class="bcard-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                  <div class="bcard-stat short">Data integrity</div>
+                </div>
+                <div class="bcard-ttl">Cero errores de transcripción</div>
+                <div class="bcard-desc">Captura digital directa, datos validados en origen sin reescrituras manuales.</div>
+              </div>
+              <div class="bcard">
+                <div class="bcard-top">
+                  <div class="bcard-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 11-13h-7l1-7z"/></svg></div>
+                  <div class="bcard-stat">Hasta 50%</div>
+                </div>
+                <div class="bcard-ttl">Menos tiempo en revisiones de QA</div>
+                <div class="bcard-desc">Trazabilidad inmediata y certificados firmados digitalmente. QA libera lotes sin esperas.</div>
+              </div>
+              <div class="bcard">
+                <div class="bcard-top">
+                  <div class="bcard-ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+                  <div class="bcard-stat short">Escalabilidad</div>
+                </div>
+                <div class="bcard-ttl">Crecer sin coste proporcional</div>
+                <div class="bcard-desc">Añadir equipos o plantas no multiplica la estructura administrativa.</div>
+              </div>
+              <div class="bcard">
+                <div class="bcard-top">
+                  <div class="bcard-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-7"/><circle cx="7" cy="14" r="1.2"/><circle cx="11" cy="10" r="1.2"/><circle cx="14" cy="13" r="1.2"/></svg></div>
+                  <div class="bcard-stat short">Insights</div>
+                </div>
+                <div class="bcard-ttl">Inteligencia operacional para CAPA</div>
+                <div class="bcard-desc">Histórico centralizado para acciones correctivas y preventivas con datos reales.</div>
+              </div>
+              <div class="bcard">
+                <div class="bcard-top">
+                  <div class="bcard-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/><path d="M10 9l1.5 1.5L15 7"/></svg></div>
+                  <div class="bcard-stat short">Audit-ready</div>
+                </div>
+                <div class="bcard-ttl">Cumplimiento GMP/FDA constante</div>
+                <div class="bcard-desc">Evidencias trazables, firmas 21 CFR Part 11, listas para inspección.</div>
+              </div>
+            </div>
+            <div class="bdash-foot">Estos beneficios refuerzan el ROI calculado y blindan al cliente frente a sanciones, retrabajos y pérdida de eficiencia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div style="display:flex;align-items:center;gap:14px">
+    <svg height="32" viewBox="0 0 140 42" fill="none">
+      <text x="68" y="11" font-family="Comfortaa,sans-serif" font-size="8" fill="#2DBECC" font-weight="500" letter-spacing="0.8">tech</text>
+      <line x1="100" y1="9" x2="116" y2="9" stroke="#2DBECC" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="116" y1="9" x2="126" y2="1.5" stroke="#2DBECC" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="127" cy="1.5" r="2.2" fill="#2DBECC"/>
+      <text x="2" y="38" font-family="Comfortaa,sans-serif" font-size="30" fill="#8A8A8A" font-weight="300">sk</text>
+      <text x="47" y="38" font-family="Comfortaa,sans-serif" font-size="30" fill="#8A8A8A" font-weight="700">AI</text>
+    </svg>
+    <div><div class="ftag">Reimagining Life Science</div><div class="ftxt">Calculadora ROI · Qloud · <a href="https://www.skaitech.ai" target="_blank">www.skaitech.ai</a></div></div>
+  </div>
+  <div class="ftxt" style="text-align:right">Los cálculos se basan en benchmarks sectoriales.<br>El ROI real puede variar según el entorno del cliente.</div>
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ─── PRICE TABLE ────────────────────────────────────────────────────────────
+   Fuente: tabla de precios skAI (imagen proporcionada)
+   Precios en €/usuario/mes
+
+   módulos=0 → Solo Plan de Gestión
+   módulos=1,2,3 → con Plan de Gestión incluido
+
+   Descuentos:
+     Pago mensual       → tarifa base
+     Pago anual         → –10% sobre tarifa base (desde 1 usuario)
+     Pago anual + ≥5u   → –15% adicional sobre tarifa anual (no acumulativo con el 10%)
+                          equivalente a –23,5% sobre base (1 – 0.9 × 0.85)
+   ─────────────────────────────────────────────────────────────────────────── */
+const PRICE_MONTHLY = { 0: 290, 1: 490, 2: 735, 3: 980 }; // €/u/mes pago mensual
+const SETUP_BASE = 5900;   // hasta 10 usuarios
+const SETUP_OVER10 = 11800; // más de 10 usuarios
+const CAR = 1.35, HRS = 1720;
+const SK = 'qloud_roi_v6';
+
+// State
+let T = 3, pagoAnual = true;
+let mods = { thermal: false, air: false, calibrates: false };
+
+/* ─── Price logic ────────────────────────────────────────────────────────── */
+function numMods() { return (mods.thermal?1:0)+(mods.air?1:0)+(mods.calibrates?1:0); }
+function hasMods()  { return numMods() > 0; }
+
+function getPrecioMesUnit(n, extraDto) {
+  const nm = numMods(); // 0 = solo plan gestión
+  const base = PRICE_MONTHLY[nm] || PRICE_MONTHLY[0];
+  // Descuentos independientes y acumulables:
+  //   –10% pago anual anticipado (independiente del volumen)
+  //   –15% volumen ≥5 usuarios   (independiente de la modalidad de pago)
+  let precio = base;
+  if (pagoAnual)  precio = precio * 0.90;   // –10% anual
+  if (n >= 5)     precio = precio * 0.85;   // –15% volumen
+  // Apply extra negotiated discount
+  const dto = (extraDto !== undefined ? extraDto : getExtraDto()) / 100;
+  return precio * (1 - dto);
+}
+
+function getPrecioAnioUnit(n) { return getPrecioMesUnit(n) * 12; }
+
+function getSetup(n) { return n > 10 ? SETUP_OVER10 : SETUP_BASE; }
+
+function calcQloud(n, extraDto) {
+  const pu_mes = getPrecioMesUnit(n, extraDto);
+  const pu_ano = pu_mes * 12;
+  const inv_ano = pu_ano * n;           // coste anual licencias (sin setup)
+  const setup   = getSetup(n);
+  return { pu_mes, pu_ano, inv_ano, setup };
+}
+
+/* ─── ROI calc ───────────────────────────────────────────────────────────── */
+function getSalary() {
+  const v = parseInt(document.getElementById('sal-input').value) || 35000;
+  return Math.min(Math.max(v, 10000), 200000);
+}
+
+/* Multiplicador de ahorro según nº de módulos contratados.
+   Cada módulo añade carga documental adicional que Qloud digitaliza,
+   con rendimientos decrecientes (parte del workflow se reutiliza).
+     0 módulos (solo Plan Gestión) → 0.5×
+     1 módulo → 1.0× · 2 módulos → 1.5× · 3 módulos → 2.0× */
+function getModMultiplier() {
+  const nm = numMods();
+  return [0.5, 1.0, 1.5, 2.0][nm] || 1.0;
+}
+
+function calcROI(n, pG, pA, sal) {
+  const cp = sal * CAR, ct = cp * n;
+  const mm = getModMultiplier();
+  const hg = HRS * pG, ha = hg * pA * n * mm, vh = cp / HRS, aho = ha * vh;
+  const { pu_mes, pu_ano, inv_ano, setup } = calcQloud(n, getExtraDto());
+  const ben = aho - inv_ano; // beneficio vs coste anual (sin setup, que es one-off)
+  const roi = (ben / inv_ano) * 100;
+  const pb  = inv_ano / (aho / 12);
+  return { n, ct, ha: Math.round(ha), aho, inv_ano, setup, ben, roi, pb, pu_mes, pu_ano, mm };
+}
+
+/* ─── Helpers ────────────────────────────────────────────────────────────── */
+function eur(v) { return new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(Math.round(v))+' €' }
+function pct(v) { return Math.round(v)+'%' }
+function cname(){ return (document.getElementById('client-name').value||'').trim() }
+function ls()   { try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return[]} }
+function ss(l)  { try{localStorage.setItem(SK,JSON.stringify(l))}catch(e){} }
+
+/* ─── URL encode / decode ────────────────────────────────────────────────── */
+function encodeURL() {
+  const cn = document.getElementById('client-name').value.trim();
+  const g  = document.getElementById('sl-gest').value;
+  const a  = document.getElementById('sl-ahorr').value;
+  const sal = getSalary();
+  const p = new URLSearchParams();
+  p.set('t', T); p.set('g', g); p.set('a', a); p.set('sal', sal);
+  p.set('pa', pagoAnual?1:0);
+  p.set('mt', mods.thermal?1:0);
+  p.set('ma', mods.air?1:0);
+  p.set('mc', mods.calibrates?1:0);
+  p.set('de', getExtraDto());
+  if (cn) p.set('c', cn);
+  return window.location.href.split('?')[0] + '?' + p.toString();
+}
+
+function loadFromURL() {
+  const p = new URLSearchParams(window.location.search);
+  if (!p.has('t') && !p.has('g')) return false;
+  T = Math.min(Math.max(parseInt(p.get('t'))||3, 1), 50);
+  document.getElementById('sl-tecn').value = T;
+  document.getElementById('sl-gest').value  = Math.min(Math.max(parseInt(p.get('g'))||35,10),60);
+  document.getElementById('sl-ahorr').value = Math.min(Math.max(parseInt(p.get('a'))||40,20),60);
+  document.getElementById('sal-input').value = Math.min(Math.max(parseInt(p.get('sal'))||35000,10000),200000);
+  pagoAnual = p.get('pa') !== '0';
+  mods.thermal    = p.get('mt') === '1';
+  mods.air        = p.get('ma') === '1';
+  mods.calibrates = p.get('mc') === '1';
+  document.getElementById('sl-dto-extra').value = Math.min(Math.max(parseInt(p.get('de'))||0,0),40);
+  const c = p.get('c') || '';
+  if (c) document.getElementById('client-name').value = c;
+  document.getElementById('shared-banner').style.display = 'flex';
+  return true;
+}
+
+/* ─── Module toggle ──────────────────────────────────────────────────────── */
+function toggleMod(key) {
+  mods[key] = !mods[key];
+  document.getElementById('mod-'+key).classList.toggle('on', mods[key]);
+  render();
+}
+
+function syncModUI() {
+  ['thermal','air','calibrates'].forEach(k => {
+    document.getElementById('mod-'+k).classList.toggle('on', mods[k]);
+  });
+}
+
+/* ─── Payment toggle ─────────────────────────────────────────────────────── */
+function setPago(anual) {
+  pagoAnual = anual;
+  document.getElementById('btn-anual').classList.toggle('on', anual);
+  document.getElementById('btn-mensual').classList.toggle('on', !anual);
+  document.getElementById('v-pago').textContent = anual ? 'Anual' : 'Mensual';
+  render();
+}
+
+/* ─── Salary presets ─────────────────────────────────────────────────────── */
+function setSal(v) {
+  document.getElementById('sal-input').value = v;
+  [28000,35000,42000,50000,60000].forEach(p => {
+    const el = document.getElementById('sp'+p);
+    if(el) el.classList.toggle('on', p===v);
+  });
+  render();
+}
+
+/* ─── Controls ───────────────────────────────────────────────────────────── */
+function setT(n) { T=Math.min(Math.max(parseInt(n),1),50); document.getElementById('sl-tecn').value=T; render(); }
+function getExtraDto(){ return parseInt(document.getElementById('sl-dto-extra').value)||0; }
+function stepDto(d){
+  const el=document.getElementById('sl-dto-extra');
+  const v=Math.min(Math.max((parseInt(el.value)||0)+d,0),40);
+  el.value=v; render();
+}
+function stepT(d){ setT(T+d); }
+function syncSlider(){ setT(parseInt(document.getElementById('sl-tecn').value)); }
+function tog(btn){ const b=btn.nextElementSibling,o=btn.classList.contains('op'); btn.classList.toggle('op',!o); b.classList.toggle('op',!o); }
+
+/* ─── Main render ────────────────────────────────────────────────────────── */
+function render() {
+  const sal  = getSalary();
+  const pGv  = parseInt(document.getElementById('sl-gest').value);
+  const pAv  = parseInt(document.getElementById('sl-ahorr').value);
+  const pG   = pGv/100, pA = pAv/100;
+  const nm   = numMods();
+
+  // Extra discount display
+  const dtoExtra = getExtraDto();
+  document.getElementById('v-dto-extra').textContent = dtoExtra+'%';
+  const noteEl = document.getElementById('dto-extra-note');
+  if (dtoExtra > 0) {
+    const q0 = calcQloud(T, 0);
+    const qd = calcQloud(T, dtoExtra);
+    noteEl.innerHTML = 'Precio sin dto. adicional: <b style="color:var(--g);text-decoration:line-through">'+Math.round(q0.pu_mes)+' €/mes/u</b> → con dto.: <b style="color:var(--td)">'+Math.round(qd.pu_mes)+' €/mes/u</b>';
+  } else {
+    noteEl.innerHTML = 'Desliza para añadir un descuento negociado sobre el precio final.';
+  }
+
+  // Salary derived
+  const cp = sal*CAR, vh = cp/HRS;
+  document.getElementById('sal-derived').innerHTML =
+    'Coste empresa (×1,35): <b>'+eur(cp)+'</b> · <b>'+vh.toFixed(2).replace('.',',')+' €/h</b>';
+
+  // Sal presets highlight
+  [28000,35000,42000,50000,60000].forEach(p => {
+    const el=document.getElementById('sp'+p); if(el) el.classList.toggle('on',p===sal);
+  });
+
+  // Tecn display
+  document.getElementById('v-tecn').textContent = T;
+  document.getElementById('d-tecn').textContent = T;
+  document.getElementById('res-title').textContent = 'Resultado para '+T+' técnico'+(T>1?'s':'');
+  document.getElementById('v-gest').textContent  = pGv+'%';
+  document.getElementById('v-ahorr').textContent = pAv+'%';
+
+  // Module hint
+  const modNames = [mods.thermal?'Thermal':'',mods.air?'Air':'',mods.calibrates?'Calibrates':''].filter(Boolean);
+  const modHint = document.getElementById('mod-hint');
+  if (nm === 0) {
+    modHint.textContent = 'Solo Plan de Gestión (290 €/mes/usuario). Selecciona módulos para ampliar.';
+  } else {
+    modHint.textContent = modNames.join(' + ')+' + Plan de Gestión ('+nm+' módulo'+(nm>1?'s':'')+')';
+  }
+
+  // Discount info
+  const dto5 = T >= 5;
+  const dtoEl = document.getElementById('dto-info');
+  if (!pagoAnual && !dto5) {
+    dtoEl.innerHTML='<div style="font-size:10px;color:var(--txl);font-weight:300">Tarifa mensual estándar. Desde 5 usuarios se aplica <strong>–15%</strong> por volumen. El pago anual añade <strong>–10%</strong> adicional.</div>';
+  } else if (!pagoAnual && dto5) {
+    dtoEl.innerHTML='<div style="font-size:10px;color:var(--td);font-weight:300">Descuento por volumen ≥5 usuarios <strong>(–15%)</strong> aplicado. El pago anual añadiría <strong>–10%</strong> adicional.</div>';
+  } else if (pagoAnual && !dto5) {
+    dtoEl.innerHTML='<div style="font-size:10px;color:var(--td);font-weight:300">Pago anual <strong>(–10%)</strong> aplicado. Desde 5 usuarios se añade <strong>–15%</strong> por volumen.</div>';
+  } else {
+    dtoEl.innerHTML='<div style="font-size:10px;color:var(--td);font-weight:300">Pago anual <strong>(–10%)</strong> + volumen ≥5 usuarios <strong>(–15%)</strong> aplicados automáticamente.</div>';
+  }
+
+  // Warnings
+  const wg=document.getElementById('warn-gest'), sg=document.getElementById('sl-gest');
+  pGv<35 ? (wg.classList.add('show'),sg.classList.add('warn-r')) : (wg.classList.remove('show'),sg.classList.remove('warn-r'));
+  const wa=document.getElementById('warn-ahorr'), sa=document.getElementById('sl-ahorr');
+  pAv<40 ? (wa.classList.add('show'),sa.classList.add('warn-r')) : (wa.classList.remove('show'),sa.classList.remove('warn-r'));
+
+  // Price box
+  const q = calcQloud(T, dtoExtra);
+  const setupTxt = T>10 ? '11.800 € (>10 usuarios, ×2)' : '5.900 €';
+  let discTxt = '';
+  if (pagoAnual && T>=5) discTxt = '<span class="price-badge">–10% –15%</span>';
+  else if (pagoAnual)    discTxt = '<span class="price-badge">–10%</span>';
+  if (dtoExtra > 0) discTxt += '<span class="price-badge" style="background:var(--td)">–'+dtoExtra+'% extra</span>';
+  document.getElementById('price-lines').innerHTML =
+    '<div class="price-row"><span class="price-lbl">Precio unitario</span><span class="price-val">'+Math.round(q.pu_mes)+' €/mes/usuario'+discTxt+'</span></div>'+
+    '<div class="price-row"><span class="price-lbl">Licencias anuales ('+T+' usuarios)</span><span class="price-val">'+eur(q.inv_ano)+'</span></div>'+
+    '<div class="price-row"><span class="price-lbl">Setup inicial (pago único)</span><span class="price-val">'+setupTxt+'</span></div>'+
+    '<div class="price-row total"><span class="price-lbl">Inversión año 1</span><span class="price-val">'+eur(q.inv_ano+q.setup)+'</span></div>';
+
+  // ROI
+  const r = calcROI(T, pG, pA, sal);
+
+  // KPIs
+  document.getElementById('kband').innerHTML = [
+    {v:eur(r.aho),  l:'Ahorro anual<br>en personal',  dim:false},
+    {v:eur(r.inv_ano), l:'Licencias Qloud/año', dim:true},
+    {v:pct(r.roi),  l:'ROI sobre<br>licencias',       dim:r.roi<0},
+    {v:r.pb.toFixed(1).replace('.',',')+' m', l:'Payback<br>en meses', dim:r.pb>18},
+  ].map(k=>'<div class="kcard"><div class="kv'+(k.dim?' dim':'')+'">'+k.v+'</div><div class="kl">'+k.l+'</div></div>').join('');
+
+  // Summary
+  const se=document.getElementById('summ'), ok=r.ben>=0;
+  se.className='summ'+(ok?'':' wa');
+  const modLabel = nm===0?'Solo Plan de Gestión':(modNames.join('+')+' + Gestión');
+  se.innerHTML = ok
+    ? 'Con <strong>'+T+' técnico'+(T>1?'s':'')+' · '+modLabel+'</strong>, Qloud genera <strong>'+eur(r.ben)+'</strong> de beneficio neto anual sobre el coste de licencias — ROI del <strong>'+pct(r.roi)+'</strong>, payback en <strong>'+r.pb.toFixed(1).replace('.',',')+' meses</strong>. El equipo recupera <strong>'+r.ha+' horas/año</strong>.'
+    : 'Con <strong>'+T+' técnico'+(T>1?'s':'')+'</strong>, el ahorro no supera el coste de licencias con los parámetros actuales. Revisa el salario, los porcentajes o el número de módulos.';
+
+  // Comparison table
+  const baseNs = T<5 ? [1,3,5,T] : [3,5,10,T];
+  const ns = [...new Set(baseNs)].sort((a,b)=>a-b);
+  document.getElementById('cmp-body').innerHTML = ns.map(n => {
+    const s=calcROI(n,pG,pA,sal), ac=n===T, bp=s.ben>=0;
+    let d5 = '';
+    if (n>=5 && pagoAnual) d5='<span class="dtag">–10%–15%</span>';
+    else if (n>=5) d5='<span class="dtag">–15%</span>';
+    else if (pagoAnual) d5='<span class="dtag">–10%</span>';
+    return '<tr class="'+(ac?'arow':'')+'"><td>'+n+' técnico'+(n>1?'s':'')+(ac?'<span class="atag">actual</span>':'')+d5+'</td>'+
+      '<td>'+eur(s.ct)+'</td><td>'+s.ha+' h</td><td>'+eur(s.aho)+'</td>'+
+      '<td>'+eur(s.inv_ano)+'</td>'+
+      '<td class="'+(bp?'pos':'neg')+'">'+eur(s.ben)+'</td>'+
+      '<td class="'+(bp?'pos':'neg')+'">'+pct(s.roi)+'</td>'+
+      '<td>'+s.pb.toFixed(1).replace('.',',')+' m</td></tr>';
+  }).join('');
+
+  // Pills
+  [1,2,3,5,10,15,20,25,30,50].forEach(v=>{const e=document.getElementById('p'+v);if(e)e.classList.toggle('on',v===T)});
+
+  renderStates();
+}
+
+/* ─── Save/load scenarios ────────────────────────────────────────────────── */
+function promptSave() {
+  const name = prompt('Nombre para este escenario:');
+  if (!name||!name.trim()) return;
+  const sal=getSalary(), pG=parseInt(document.getElementById('sl-gest').value)/100;
+  const pA=parseInt(document.getElementById('sl-ahorr').value)/100;
+  const r=calcROI(T,pG,pA,sal), l=ls();
+  l.push({id:Date.now(),name:name.trim(),tecn:T,pG:Math.round(pG*100),pA:Math.round(pA*100),
+    sal,pa:pagoAnual,mt:mods.thermal,ma:mods.air,mc:mods.calibrates,de:getExtraDto(),
+    roi:Math.round(r.roi),ben:Math.round(r.ben),pb:parseFloat(r.pb.toFixed(1))});
+  ss(l); renderStates();
+}
+function loadState(s) {
+  setT(s.tecn);
+  document.getElementById('sl-gest').value  = s.pG;
+  document.getElementById('sl-ahorr').value = s.pA;
+  document.getElementById('sal-input').value = s.sal||35000;
+  pagoAnual = s.pa!==false;
+  mods.thermal    = !!s.mt;
+  mods.air        = !!s.ma;
+  mods.calibrates = !!s.mc;
+  document.getElementById('sl-dto-extra').value = s.de||0;
+  syncModUI();
+  setPago(pagoAnual);
+  render();
+}
+function deleteState(id,e){ e.stopPropagation(); ss(ls().filter(s=>s.id!==id)); renderStates(); }
+function clearAll(){ if(!confirm('¿Borrar todos los escenarios?'))return; ss([]); renderStates(); }
+function renderStates() {
+  const l=ls(), w=document.getElementById('states-wrap');
+  document.getElementById('btn-clear').style.display = l.length?'inline-block':'none';
+  if (!l.length){ w.innerHTML='<div class="sempty">Sin escenarios guardados todavía.</div>'; return; }
+  w.innerHTML = '<div class="sttl">Escenarios guardados ('+l.length+')</div>'+
+    l.map(s=>'<div class="srow" onclick=\'loadState('+JSON.stringify(s)+')\'>'+
+      '<div class="sname">'+s.name+'</div>'+
+      '<div class="smeta'+(s.ben<0?' dim':'')+'">'+eur(s.ben)+' · ROI '+s.roi+'%</div>'+
+      '<button class="sdel" onclick="deleteState('+s.id+',event)">×</button></div>').join('');
+}
+
+/* ─── Share ──────────────────────────────────────────────────────────────── */
+function shareApp(){
+  const url=encodeURL();
+  if(navigator.share) navigator.share({title:'Calculadora ROI Qloud · skAI',url}).catch(()=>copyURL(url));
+  else copyURL(url);
+}
+function copyURL(url){
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>showToast('Enlace copiado ✓')).catch(()=>fallbackCopy(url));
+  else fallbackCopy(url);
+}
+function fallbackCopy(url){
+  const ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');showToast('Enlace copiado ✓')}catch(e){showToast('Copia el enlace desde la barra del navegador')}
+  document.body.removeChild(ta);
+}
+
+/* ─── Download HTML ──────────────────────────────────────────────────────── */
+function downloadHTML(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  const cn=cname();a.download=cn?'ROI-Qloud-'+cn.replace(/\s+/g,'-')+'.html':'ROI-Qloud-skAI.html';
+  a.click();URL.revokeObjectURL(a.href);showToast('HTML descargado ✓');
+}
+
+/* ─── PDF export ─────────────────────────────────────────────────────────── */
+function exportPDF(){
+  if(typeof window.jspdf==='undefined'){showToast('Cargando PDF…');setTimeout(exportPDF,800);return}
+  const{jsPDF}=window.jspdf, cn=cname(), sal=getSalary();
+  const pGv=parseInt(document.getElementById('sl-gest').value);
+  const pAv=parseInt(document.getElementById('sl-ahorr').value);
+  const pG=pGv/100, pA=pAv/100;
+  const r=calcROI(T,pG,pA,sal), q=calcQloud(T,getExtraDto());
+  const nm=numMods();
+  const modNames=[mods.thermal?'Thermal':'',mods.air?'Air':'',mods.calibrates?'Calibrates':''].filter(Boolean);
+  const modLabel=nm===0?'Solo Plan de Gestión':modNames.join(' + ')+' + Plan de Gestión';
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const W=210,M=18,CW=W-2*M;let y=0;
+  const TC=[45,190,204],GR=[138,138,138],GD=[58,58,58],GL=[226,226,224],BG=[246,246,244];
+  // Header band
+  doc.setFillColor(...TC);doc.rect(0,0,W,14,'F');
+  doc.setFillColor(26,154,170);doc.rect(0,0,W*0.42,14,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(255,255,255);doc.text('skAI tech',M,9);
+  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(200,240,244);
+  doc.text('Reimagining Life Science',M,12.5);
+  doc.text('www.skaitech.ai',W-M,9,{align:'right'});
+  doc.text('Compliance. Intelligence. Swiftness.',W-M,12.5,{align:'right'});
+  y=20;
+  // Title
+  doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(...GD);doc.text('Calculadora de ROI — Qloud',M,y);y+=7;
+  if(cn){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...TC);doc.text('Preparado para: '+cn,M,y);y+=5;}
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GR);
+  doc.text('Generado el '+new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'})+' · skaitech.ai',M,y);y+=8;
+  doc.setDrawColor(...GL);doc.setLineWidth(0.3);doc.line(M,y,W-M,y);y+=7;
+  // Params
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GR);doc.text('ESCENARIO ANALIZADO',M,y);y+=5;
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...GD);
+  const dtoExtraPDF = getExtraDto();
+  const discLabel = (pagoAnual&&T>=5?'Anual (–10%–15%)':pagoAnual?'Anual (–10%)':'Mensual')+(dtoExtraPDF>0?' + –'+dtoExtraPDF+'% extra':'');
+  doc.text('Módulos: '+modLabel+'  ·  Técnicos: '+T+'  ·  Pago: '+discLabel+'  ·  Salario: '+sal.toLocaleString('es-ES')+' €  ·  Gestión: '+pGv+'%  ·  Reducción: '+pAv+'%',M,y);y+=9;
+  // KPI boxes
+  const kw=(CW-9)/4;
+  [{l:'Ahorro anual personal',v:eur(r.aho)},{l:'Licencias Qloud/año',v:eur(r.inv_ano)},{l:'ROI sobre licencias',v:pct(r.roi)},{l:'Payback en meses',v:r.pb.toFixed(1)+' m'}].forEach((k,i)=>{
+    const x=M+i*(kw+3);doc.setFillColor(...BG);doc.roundedRect(x,y,kw,16,2,2,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...TC);doc.text(k.v,x+kw/2,y+9,{align:'center'});
+    doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...GR);
+    doc.text(doc.splitTextToSize(k.l,kw-4),x+kw/2,y+13.5,{align:'center'});
+  });y+=22;
+  // Investment breakdown
+  doc.setFillColor(...(r.ben>=0?[234,248,250]:[246,246,244]));doc.roundedRect(M,y,CW,18,2,2,'F');
+  doc.setDrawColor(...TC);doc.setLineWidth(0.8);doc.line(M,y,M,y+18);doc.setLineWidth(0.3);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...GD);
+  doc.text('Precio unitario:',M+4,y+5);doc.setFont('helvetica','bold');doc.setTextColor(...TC);
+  doc.text(Math.round(q.pu_mes)+' €/mes/usuario',M+40,y+5);
+  doc.setFont('helvetica','normal');doc.setTextColor(...GD);
+  doc.text('Licencias anuales ('+T+' usuarios):',M+4,y+10);doc.setFont('helvetica','bold');
+  doc.text(eur(q.inv_ano),M+60,y+10);
+  doc.setFont('helvetica','normal');doc.setTextColor(...GD);
+  doc.text('Setup inicial (pago único):',M+4,y+15);doc.setFont('helvetica','bold');
+  doc.text(eur(q.setup)+(T>10?' (×2)':''),M+55,y+15);
+  y+=22;
+  // Summary
+  const ok=r.ben>=0;
+  doc.setFillColor(...(ok?[234,248,250]:[246,246,244]));doc.roundedRect(M,y,CW,10,2,2,'F');
+  doc.setDrawColor(...TC);doc.setLineWidth(0.8);doc.line(M,y,M,y+10);doc.setLineWidth(0.3);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...(ok?[26,122,130]:[100,100,100]));
+  doc.text(doc.splitTextToSize(ok
+    ?'Con '+T+' técnico'+(T>1?'s':'')+' ('+modLabel+'), Qloud genera '+eur(r.ben)+' de beneficio neto anual — ROI '+pct(r.roi)+', payback '+r.pb.toFixed(1)+' meses.'
+    :'Con '+T+' técnico'+(T>1?'s':'')+', el ahorro no supera el coste de licencias con los parámetros actuales.',CW-6),M+4,y+4);y+=15;
+  // Comparison table
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GR);doc.text('COMPARATIVA DE ESCENARIOS',M,y);y+=5;
+  const cols=['Técnicos','Coste equipo','H. ahorradas','Ahorro €','Qloud/año','Beneficio neto','ROI','Payback'],cws=[28,26,22,26,26,26,14,14];
+  doc.setFillColor(...TC);doc.rect(M,y,CW,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(255,255,255);
+  let cx=M;cols.forEach((c,i)=>{doc.text(c,cx+(i===0?2:cws[i]/2),y+4.5,{align:i===0?'left':'center'});cx+=cws[i]});y+=7;
+  const baseNs=T<5?[1,3,5,T]:[3,5,10,T];
+  [...new Set(baseNs)].sort((a,b)=>a-b).forEach((n,ri)=>{
+    const s=calcROI(n,pG,pA,sal),ac=n===T,bp=s.ben>=0;
+    const dLabel=n>=5&&pagoAnual?' (–25%)':n>=5?' (–15%)':pagoAnual?' (–10%)':'';
+    doc.setFillColor(...(ac?[234,248,250]:ri%2===0?[255,255,255]:BG));doc.rect(M,y,CW,7,'F');
+    [n+' téc.'+dLabel,eur(s.ct),s.ha+' h',eur(s.aho),eur(s.inv_ano),eur(s.ben),pct(s.roi),s.pb.toFixed(1)+' m'].forEach((v,i)=>{
+      let col=[...GD];if(i>=5)col=bp?[...TC]:[130,130,130];if(ac)col=i===0?[...TC]:[26,140,150];
+      doc.setFont('helvetica',ac?'bold':'normal');doc.setFontSize(8);doc.setTextColor(...col);
+      doc.text(v,(M+cws.slice(0,i).reduce((a,b)=>a+b,0))+(i===0?2:cws[i]/2),y+4.5,{align:i===0?'left':'center'});
+    });y+=7;
+  });
+  doc.setDrawColor(...GL);doc.line(M,y,W-M,y);y+=8;
+  // Saved scenarios
+  const saved=ls();
+  if(saved.length){
+    if(y>250){doc.addPage();y=20}
+    doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GR);doc.text('ESCENARIOS GUARDADOS',M,y);y+=5;
+    saved.forEach((s,ri)=>{
+      if(y>262){doc.addPage();y=20}
+      doc.setFillColor(...(ri%2===0?[255,255,255]:BG));doc.rect(M,y,CW,7,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GD);doc.text(s.name,M+2,y+4.5);
+      doc.setFont('helvetica','normal');doc.setTextColor(...(s.ben>=0?TC:GR));
+      doc.text(eur(s.ben)+'  ROI '+s.roi+'%  Payback '+s.pb+' m',W-M,y+4.5,{align:'right'});y+=7;
+    });y+=5;
+  }
+  // Price table in PDF
+  if(y>210){doc.addPage();y=20}
+  doc.setDrawColor(...GL);doc.line(M,y,W-M,y);y+=7;
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GR);doc.text('ESTRUCTURA DE PRECIOS QLOUD (€/usuario/mes)',M,y);y+=5;
+  const pCols=['Módulos','Mensual','Anual (–10%)','Mensual ≥5u (–15%)','Anual ≥5u (–25%)'],pCws=[40,26,30,30,32];
+  doc.setFillColor(...TC);doc.rect(M,y,CW,6,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(255,255,255);
+  let px=M;pCols.forEach((c,i)=>{doc.text(c,px+(i===0?2:pCws[i]/2),y+3.8,{align:i===0?'left':'center'});px+=pCws[i]});y+=6;
+  [['Solo Plan de Gestión',290,247,247,210],['1 módulo',490,417,417,354],['2 módulos',735,625,625,531],['3 módulos',980,833,833,708]].forEach(([label,men,ano,men5,vol],ri)=>{
+    doc.setFillColor(...(ri%2===0?[255,255,255]:BG));doc.rect(M,y,CW,6,'F');
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GD);
+    doc.text(label,M+2,y+3.8);
+    let qx=M+pCws[0];
+    [men+' €',ano+' €',men5+' €',vol+' €'].forEach((v,i)=>{
+      doc.setTextColor(i===2?TC[0]:GD[0],i===2?TC[1]:GD[1],i===2?TC[2]:GD[2]);
+      if(i===2)doc.setFont('helvetica','bold');else doc.setFont('helvetica','normal');
+      doc.text(v,qx+pCws[i+1]/2,y+3.8,{align:'center'});qx+=pCws[i+1];
+    });y+=6;
+  });
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GR);
+  doc.text('Setup inicial: 5.900 € (hasta 10 usuarios) · 11.800 € (más de 10 usuarios). Pago único.',M,y+5);y+=12;
+  // Page footer
+  const pg=doc.getNumberOfPages();
+  for(let p=1;p<=pg;p++){
+    doc.setPage(p);doc.setFillColor(...BG);doc.rect(0,284,W,13,'F');
+    doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...GR);
+    doc.text('Los cálculos se basan en benchmarks sectoriales. El ROI real puede variar según el entorno del cliente.',M,290);
+    doc.setTextColor(...TC);doc.text('www.skaitech.ai',W-M,290,{align:'right'});
+    doc.setTextColor(...GR);doc.text(p+' / '+pg,W/2,290,{align:'center'});
+  }
+  const fn=cn?'ROI-Qloud-'+cn.replace(/\s+/g,'-')+'.pdf':'ROI-Qloud-skAI.pdf';
+  doc.save(fn);showToast('PDF guardado: '+fn+' ✓');
+}
+
+/* ─── Toast ──────────────────────────────────────────────────────────────── */
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ─── Init ───────────────────────────────────────────────────────────────── */
+loadFromURL();
+syncModUI();
+renderStates();
+render();
+</script>
+</body>
+</html>
